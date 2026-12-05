@@ -1,0 +1,2932 @@
+{
+  "connectemc": {
+    "rule": "ConnectEMC events generate automatically for all error ('E') messages except DLmAUT*, DLmDRD*, and the default ignored list below. ConnectEMC events are not generated for non-error ('I'/'W') messages.",
+    "ignored_prefixes": [
+      "DLMAUT",
+      "DLMDRD"
+    ],
+    "ignored_codes": [
+      "DLm0032E",
+      "DLm0060E",
+      "DLm0092E",
+      "DLm0103E",
+      "DLm0105E",
+      "DLm0113E",
+      "DLm0121E",
+      "DLm0122E",
+      "DLm0123E",
+      "DLm0124E",
+      "DLm0125E",
+      "DLm0126E",
+      "DLm0129E",
+      "DLm0130E",
+      "DLm0131E",
+      "DLm0132E",
+      "DLm0133E",
+      "DLm0135E",
+      "DLm0136E",
+      "DLm0140E",
+      "DLm0144E",
+      "DLm0151E",
+      "DLm0171E",
+      "DLm0214E",
+      "DLm0222E",
+      "DLm0239E",
+      "DLm0240E",
+      "DLm0252E",
+      "DLm0253E",
+      "DLm0258E",
+      "DLm0259E",
+      "DLm0260E",
+      "DLm0261E",
+      "DLm0262E",
+      "DLm0281E",
+      "DLm0282E",
+      "DLm0283E",
+      "DLm0284E",
+      "DLm0285E",
+      "DLm0286E",
+      "DLm0287E",
+      "DLm0288E",
+      "DLm0295E",
+      "DLm0296E",
+      "DLm0297E",
+      "DLm0298E",
+      "DLm0305E",
+      "DLm0310E",
+      "DLm0314E",
+      "DLm0331E",
+      "DLm0340E",
+      "DLm0361E",
+      "DLm0397E",
+      "DLm0398E",
+      "DLm0399E",
+      "DLm0402E",
+      "DLm0404E",
+      "DLm0407E",
+      "DLm0410E",
+      "DLm0419E",
+      "DLm0425E",
+      "DLm0442E",
+      "DLm0443E",
+      "DLm0446E",
+      "DLm0451E",
+      "DLm0454E",
+      "DLm0457E",
+      "DLm0464E",
+      "DLm0465E",
+      "DLm0466E",
+      "DLm0470E",
+      "DLm0471E",
+      "DLm0474E",
+      "DLm0475E",
+      "DLm0477E",
+      "DLm0486E",
+      "DLm0489E",
+      "DLm0498E",
+      "DLm0503E",
+      "DLm0504E",
+      "DLm0505E",
+      "DLm0512E",
+      "DLm0516E",
+      "DLm0521E",
+      "DLm0522E",
+      "DLm0523E",
+      "DLm0525E",
+      "DLm0526E",
+      "DLm0533E",
+      "DLm0537E",
+      "DLm0549E",
+      "DLm0551E",
+      "DLm0552E",
+      "DLm0553E",
+      "DLm0555E",
+      "DLm0573E",
+      "DLm0685E",
+      "DLm0704E",
+      "DLm0714E",
+      "DLm0715E",
+      "DLm0720E",
+      "DLm0724E",
+      "DLm0766E",
+      "DLm0767E",
+      "DLm0782E",
+      "DLm0786E",
+      "DLm0787E",
+      "DLm0788E",
+      "DLm0797E",
+      "DLm0803E",
+      "DLm0806E",
+      "DLm0810E",
+      "DLm0811E",
+      "DLm0812E",
+      "DLm0813E",
+      "DLm0814E",
+      "DLm0815E",
+      "DLm0816E",
+      "DLm0817E",
+      "DLm0818E",
+      "DLm0819E",
+      "DLm0820E",
+      "DLm0825E",
+      "DLm0828E",
+      "DLm0829E",
+      "DLm0831E",
+      "DLm0832E",
+      "DLm0855E",
+      "DLm0860E",
+      "DLm0861E",
+      "DLm0862E",
+      "DLm0863E",
+      "DLm0864E",
+      "DLm0865E",
+      "DLm0870E",
+      "DLm0872E",
+      "DLm0874E",
+      "DLm0885E",
+      "DLm0890E",
+      "DLm0891E",
+      "DLm0893E",
+      "DLm0895E",
+      "DLm0897E",
+      "DLm0898E",
+      "DLm0901E",
+      "DLm0902E",
+      "DLm0908E",
+      "DLm0909E",
+      "DLm0920E",
+      "DLm0949E",
+      "DLm0952E",
+      "DLm0954E",
+      "DLm0955E",
+      "DLm0956E",
+      "DLm0985E",
+      "DLm1862E",
+      "DLm2183E",
+      "DLm2606E",
+      "DLm2607E",
+      "DLm2611E",
+      "DLm2631E",
+      "DLm3300E",
+      "DLm3302E",
+      "DLm3303E",
+      "DLm3306E",
+      "DLm3310E",
+      "DLm3312E",
+      "DLm3313E",
+      "DLm3315E",
+      "DLm3317E",
+      "DLm3318E",
+      "DLm3320E",
+      "DLm3321E",
+      "DLm3322E",
+      "DLm3323E",
+      "DLm3324E",
+      "DLm3325E",
+      "DLm3326E",
+      "DLm3327E",
+      "DLm3328E",
+      "DLm3330E",
+      "DLm3332E",
+      "DLm3334E",
+      "DLm3337E",
+      "DLm3338E",
+      "DLm3348E",
+      "DLm3352E",
+      "DLm3353E",
+      "DLm3355E",
+      "DLm3357E",
+      "DLm3359E",
+      "DLm3365E",
+      "DLm3368E",
+      "DLm3371E",
+      "DLm3389E",
+      "DLm3393E",
+      "DLm3394E",
+      "DLm3395E",
+      "DLm3396E",
+      "DLm3397E",
+      "DLm3406E",
+      "DLm3407E",
+      "DLm3408E",
+      "DLm3410E",
+      "DLm3470E",
+      "DLm3471E",
+      "DLm3724E",
+      "DLm3725E",
+      "DLm3726E",
+      "DLm3729E",
+      "DLm3730E",
+      "DLm7819E"
+    ]
+  },
+  "system_alerts_count": 451,
+  "system_alerts": [
+    {
+      "code": "DLm0014E",
+      "alert_severity": "S2",
+      "alert_text": "Unknown hardware compression card, id=0xXXXX",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0015E",
+      "alert_severity": "S2",
+      "alert_text": "Hardware compression driver error",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0016E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> Error opening hardware compression driver: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0018E",
+      "alert_severity": "S2",
+      "alert_text": "Error creating <processname> thread, rc=nn: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0019E",
+      "alert_severity": "S3",
+      "alert_text": "Error allocating memory for <name>: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0020E",
+      "alert_severity": "S2",
+      "alert_text": "Cannot verify <feature> license: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0022E",
+      "alert_severity": "S2",
+      "alert_text": "Unable to find userid 'vtape'",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0023E",
+      "alert_severity": "S2",
+      "alert_text": "Unable to switch to user and group 'vtape'",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0024E",
+      "alert_severity": "S2",
+      "alert_text": "Program not started with effective userid 'root'",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0026E",
+      "alert_severity": "S2",
+      "alert_text": "Pid file <filename> must be full path name. Use -? for Help",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0027E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to fork daemon: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0028E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error calling setsid: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0029E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error changing working directory to '/': <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0033E",
+      "alert_severity": "S3",
+      "alert_text": "Error writing to <file type> file <filename>: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0035E",
+      "alert_severity": "S2",
+      "alert_text": "Error creating directory 'directory': <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0036E",
+      "alert_severity": "S2",
+      "alert_text": "Error closing <file type> file <filename>: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0037E",
+      "alert_severity": "S2",
+      "alert_text": "Error creating/opening <feature> message pipe: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0039E",
+      "alert_severity": "S3",
+      "alert_text": "Error opening output <file type> file <filename>: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0041E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> error <nnn> going online",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0042E",
+      "alert_severity": "S3",
+      "alert_text": "Error <nnn> going live to channel. Interface=n, slot=nnnnnn",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0044E",
+      "alert_severity": "S1",
+      "alert_text": "WARNING: /var filesystem usage at nn%",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0045E",
+      "alert_severity": "S3",
+      "alert_text": "Error getting status of <filesystem> filesystem: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0047E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error <function>: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0048E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error <process>: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0050E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid command line parameter: <value>. use -? for help",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0052E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid command line Configuration File Name parameter: <value>. Use -? for Help",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0057E",
+      "alert_severity": "S2",
+      "alert_text": "This application requires minimum channel driver version x.x.x!",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm0061E",
+      "alert_severity": "S2",
+      "alert_text": "Cannot register <function> handler: <error message>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0062E",
+      "alert_severity": "S2",
+      "alert_text": "Error opening Alert FIFO <filename>: <error message>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0064E",
+      "alert_severity": "S2",
+      "alert_text": "Alert FIFO has been closed",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0065E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid data (nn bytes) read from Alert FIFO",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0066E",
+      "alert_severity": "S2",
+      "alert_text": "Error creating/opening Read named pipe <filename>: <error message>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0071E",
+      "alert_severity": "S2",
+      "alert_text": "No channel interface cards present!",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0073E",
+      "alert_severity": "S2",
+      "alert_text": "Interface #<n> (slot <nnnnnn>) returned bad status = <nnn>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0074E",
+      "alert_severity": "S2",
+      "alert_text": "Interface #<n> (slot <nnnnnn>) error getting <adapter info>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0115E",
+      "alert_severity": "S2",
+      "alert_text": "Error returned from fsync. fd n. <description> file <filename>: error <error message>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0154E",
+      "alert_severity": "S3",
+      "alert_text": "A tape library is not accessible, and the NOMOUNTFATAL configuration option is enabled. Terminating.",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0166E",
+      "alert_severity": "S2",
+      "alert_text": "Error accessing VNX #n report directory 'pathname': <reason>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0176E",
+      "alert_severity": "S3",
+      "alert_text": "Error accessing VNX #n report file 'filename': <reason>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0177E",
+      "alert_severity": "S3",
+      "alert_text": "Error in VNX #n report file 'filename': <reason>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0178E",
+      "alert_severity": "S3",
+      "alert_text": "Error reading VNX #n report file 'filename': <reason>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0180E",
+      "alert_severity": "S2",
+      "alert_text": "Error [opening|configuring] <NAME> communication device <DETAILS>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0185E",
+      "alert_severity": "S2",
+      "alert_text": "Error - SNMP <ENTITY> initialization failed (<DETAILS>)",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0187E",
+      "alert_severity": "S3",
+      "alert_text": "SNMP message(s) have been lost - <DETAILS>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0195E",
+      "alert_severity": "S2",
+      "alert_text": "IPMI <error message>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0198E",
+      "alert_severity": "S3",
+      "alert_text": "(System Event) <error message>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0204E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> tapelib directory '<pathname>' is not browsable!",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0205E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> error while checking tape library '<pathname>' subdirectories: error message",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0221E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> subdirectory name '<name>' is not a valid volser prefix",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0224E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> tapelib subdirectory '<name>' is not browsable!",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0225E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> Error while checking tapelib subdirectory '<name>': error message",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0227E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> file '<filename>' in base library belongs in subdirectory '<name>'",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0229E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> error returned from fstat command to volume <vol>: <error>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0233E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> data path <pathname> is not accessible",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0235E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> failed deferred tapelib path change to <path>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0241E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> Error reading EFS lock file <volser> <error>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0242E",
+      "alert_severity": "S3",
+      "alert_text": "Device  <devicename>  Error  deleting  <description>  file <filename>: <error>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0243E",
+      "alert_severity": "S3",
+      "alert_text": "<Entity> unable to open file <file>: <error>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0244E",
+      "alert_severity": "S3",
+      "alert_text": "Error reading file <file>: <error>",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLm0245E",
+      "alert_severity": "S3",
+      "alert_text": "Unable to open EFS lock directory <directory>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0247E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> error returned from statfs command to directory <dir>: <error>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0248E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> error getting offset to file <file>: <error>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0249E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> error opening file <file>: <error>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0272E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> volume <volser> block #nnnn contains unknown AMDD version id",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0277E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> volume <volser> Invalid AMDD identifier, block #nnn",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0289E",
+      "alert_severity": "S2",
+      "alert_text": "EXPORT/IMPORT FROM/TO file is invalid. Scratch file not permitted.",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0304E",
+      "alert_severity": "S2",
+      "alert_text": "Interface #n exceeded automatic restart limit of <count>, NOT restarting",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0312E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> Error reading from Interface #n: error message",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0313E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> error sending <info>, error = nn (0xXX)",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0316E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> received <info> on unexpected interface nn, path=nn",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0317E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> received data on unexpected connection nn, path=nn",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0318E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> received unexpected data on connection nn, path=nn",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0319E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> <path> invalid data chaining flags (XXX) for XX CCW",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0332E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> [pathNumber] Error sending Async Ready Status, err=nnn",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0333E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> failed to send Ready interrupt to Host",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0341E",
+      "alert_severity": "S1",
+      "alert_text": "Device <devicename> chanCRC mismatch in data block #<blockid> at <offset>, file <filename> (chanCRC=XXXXXXXX, calculated=XXXXXXXX)",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0342E",
+      "alert_severity": "S1",
+      "alert_text": "Device <devicename> volser <volser> block <nnnnn> at <location> disk read CRC error (diskCRC=XXXXXXXX, calculated=XXXXXXXX)",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0343E",
+      "alert_severity": "S1",
+      "alert_text": "Device <devicename> volume <volser> data mismatch in data block #nnnnn at <offset>, file <filename> (Test Compressed Data)",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0356E",
+      "alert_severity": "S2",
+      "alert_text": "Interface #n exceeded automatic save trace limit of nn, NOT saving trace",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0357E",
+      "alert_severity": "S2",
+      "alert_text": "Interface #n NOT saving trace for unexpected packet",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0366E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> <function> error, Interface #n, error=0xXX (nnn)",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0370E",
+      "alert_severity": "S2",
+      "alert_text": "Unable to open connection to eslot 0xXXXXXX: err=nn (0xXX)",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0380E",
+      "alert_severity": "S3",
+      "alert_text": "Severity n Alert Interface #n (XXX:YYY) <type:subtype (additional parms)>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0390E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid static encryption key configuration: [description]",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0392E",
+      "alert_severity": "S2",
+      "alert_text": "Encryption is not available",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0393E",
+      "alert_severity": "S2",
+      "alert_text": "No encryption key available for reading encrypted block on <devicename>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0395E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename>, no matching decryption key, block <block#>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0400E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> Data path <pathname> is not accessible",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0401E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> error opening <filename>, error=nnn; <error message>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0403E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> volume <volser> (filename) invalid AWS block header at nnnnn (n) hdrtype=XXXX, blocknum=XXXX, curblkl=XXXX, prvblkl=XXXX, flags1=XX, flags2=XX, chancrc=XXXXXXXX",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0411E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> AWS block #nnn too large (xxxxxx) to handle (max=yyyyyy)",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0412E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> AWS block #nnn too large to handle (max=yyyyyy)",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0413E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> Unexpected EOF in block header at nnnnn, file <filename>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0415E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> Unexpected EOF in data block at nnnnn, file <filename>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0417E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> I/O error: <function description>; error=nnn; <error message>",
+      "pdf_page": 458
+    },
+    {
+      "code": "DLm0426E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> write attempt required expanded headers",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0467E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> error renaming volume <volser1> (filename) to <volser2> (filename); <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0473E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid mount request x'xx' 'aaaaaaaa' 'bbbbbbbb'",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0480E",
+      "alert_severity": "S2",
+      "alert_text": "Both active and scratch volser volumes exist in <pathname>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0481E",
+      "alert_severity": "S3",
+      "alert_text": "Mount error renaming volume <volser> (filename to filename): <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0483E",
+      "alert_severity": "S2",
+      "alert_text": "Error scratching/unscratching/erasing volume <volser> (filename); <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0495E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> disk full writing data/TM at nnnnnnn, file<filename>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0507E",
+      "alert_severity": "S2",
+      "alert_text": "Scratch/Unscratch Error renaming volume <volser> (filename); <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0513E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> volume <volser> error hw- uncompressing data block #nnnnn: nn (error message), falling back to s/w decompression",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0514E",
+      "alert_severity": "S1",
+      "alert_text": "Device <devicename> volume <volser> error sw- uncompressing data block #nnnnn: nn (error message)",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0518E",
+      "alert_severity": "S2",
+      "alert_text": "Mismatched volser <volser1> found in <volser2> (<filename>)",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0539E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> volser <volser> write-verification error",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0548E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> Volser <volser> GR/RUN replication- refresh error: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0560E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> Error gathering file segment data for volume <volser>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0561E",
+      "alert_severity": "S3",
+      "alert_text": "Device  <devicename>  Missing  or  invalid  AWSMAP  in <filename>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0562E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> Error extending volume <volser> <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0563E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> Info in file <filename> doesn't match previous segment",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0565E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> Illegal volume mod attempt, volume <volser>, offset <nnnnnn>, block <nnn>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0566E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> volume <volser> maximum number of modifications exceeded",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0569E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> error extending volume <volser>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0572E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> Unable to calculate retention time for xxxxxx (out of range?)",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0580E",
+      "alert_severity": "S2",
+      "alert_text": "Error getting <volser> file status; <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0581E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename> Error setting volser file status to <status>; <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0590E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> volume <volser> Unable to calculate retention time for nD/M/Y (out of range?)",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0591E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> volume <volser> Unable to set access time: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0612E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename>, Volume <volser> <message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0640E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error <function>: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0641E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error <function>: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0642E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error <function>: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0643E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error: Unknown AWS block header type: <nn>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0644E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error <function>: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0646E",
+      "alert_severity": "S3",
+      "alert_text": "Message routing disabled due to error: <error>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0647E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error <function>: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0648E",
+      "alert_severity": "S2",
+      "alert_text": "Error creating/touching shared scratch process file 'filename': <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0649E",
+      "alert_severity": "S2",
+      "alert_text": "Internal Error creating/touching shared heartbeat file 'filename': <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0678E",
+      "alert_severity": "S2",
+      "alert_text": "Device <devicename>, Encryption/decryption failed",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0690E",
+      "alert_severity": "S2",
+      "alert_text": "Critical disk space usage reached on <filesystem>: nn%",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0697E",
+      "alert_severity": "S3",
+      "alert_text": "Internal Error: The DLm0034I message throttle failed to create/set timer: <error>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0770E",
+      "alert_severity": "S2",
+      "alert_text": "Cannot set RSA mode for encryption",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0771E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> volume <volser> Cannot get RSA key for decryption",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0772E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> volume <volser> Cannot get RSA key for encryption",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0773E",
+      "alert_severity": "S2",
+      "alert_text": "Cannot use ENCRYPTKEY= with RSA encryption",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0776E",
+      "alert_severity": "S2",
+      "alert_text": "Cannot stop RSA key module",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0777E",
+      "alert_severity": "S2",
+      "alert_text": "RSA encryption is not available",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0780E",
+      "alert_severity": "S3",
+      "alert_text": "Restarting RSA peer process",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0857E",
+      "alert_severity": "S2",
+      "alert_text": "Error Invalid Path",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0866E",
+      "alert_severity": "S2",
+      "alert_text": "File/Directory '<filename>' open failed, err=<nnn>: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0867E",
+      "alert_severity": "S2",
+      "alert_text": "Error writing to <filename>: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0889E",
+      "alert_severity": "S2",
+      "alert_text": "Encryption key n is not available",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0932E",
+      "alert_severity": "S1",
+      "alert_text": "<Operation> operation stalled for <time> seconds",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0971E",
+      "alert_severity": "S2",
+      "alert_text": "Error closing input/output fifo: <filename>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0972E",
+      "alert_severity": "S2",
+      "alert_text": "Error deleting input/output fifo: <filename>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0976E",
+      "alert_severity": "S3",
+      "alert_text": "Error writing diagnostic data dump file '<file>': open error <error detail>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0980E",
+      "alert_severity": "S2",
+      "alert_text": "Program Check error in thread nnnn (processname), state=XXXXXXXX",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm0981E",
+      "alert_severity": "S2",
+      "alert_text": "Program Check type 'error type'",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm1200E",
+      "alert_severity": "S3",
+      "alert_text": "Error while creating GR file <GR file name> : <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm1201E",
+      "alert_severity": "S3",
+      "alert_text": "Error while opening GR error file <GR error file name>: <error message>",
+      "pdf_page": 459
+    },
+    {
+      "code": "DLm2111E",
+      "alert_severity": "S3",
+      "alert_text": "Error parsing configuration file for LTR policies",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm2114E",
+      "alert_severity": "S3",
+      "alert_text": "LTR policy 'policy-name' error setting policy lock: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm2115E",
+      "alert_severity": "S3",
+      "alert_text": "LTR policy 'policy-name' error freeing policy lock: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm2131E",
+      "alert_severity": "S3",
+      "alert_text": "Device <devicename> volume <volser> error setting last- access time: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm2501E",
+      "alert_severity": "S3",
+      "alert_text": "Attention! <number> tape files located in base directory of tape library <tapelib>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3200E",
+      "alert_severity": "S3",
+      "alert_text": "COPY-ENGINE FROM/TO device block could not be created",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3201E",
+      "alert_severity": "S3",
+      "alert_text": "COPY-ENGINE error accessing FROM/TO path",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3202E",
+      "alert_severity": "S3",
+      "alert_text": "COPY-ENGINE FROM/TO device block could not be initialized",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3203E",
+      "alert_severity": "S3",
+      "alert_text": "COPY-ENGINE FROM/TO path \"<path>\" is not a valid path type to copy from/to",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3207E",
+      "alert_severity": "S3",
+      "alert_text": "Unable to rename file \"<filename>\" to \"<filename>\", output file will be deleted",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3208E",
+      "alert_severity": "S3",
+      "alert_text": "Error renaming VOLSER \"<filename>\" to \"<filename>\": <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3210E",
+      "alert_severity": "S3",
+      "alert_text": "Error creating/writing LTR maintenance file \"<filename>\": <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3211E",
+      "alert_severity": "S3",
+      "alert_text": "Error opening file \"<filename>\": <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3214E",
+      "alert_severity": "S3",
+      "alert_text": "Error deleting LTR placeholder file \"<filename>\": <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3308E",
+      "alert_severity": "S3",
+      "alert_text": "{Addition|Removal}  of tapelib <tapelib>  {in|from} the {tapelib|unquiesce} list ended with timeout",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3335E",
+      "alert_severity": "S3",
+      "alert_text": "Device to remove <devicename> has different configuration from existing device",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3342E",
+      "alert_severity": "S3",
+      "alert_text": "Unable to remove temporary configuration file <filename>: <error message>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3344E",
+      "alert_severity": "S3",
+      "alert_text": "There is no proposed configuration file <filename> to remove",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3345E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to get results of configuration <operation name>:",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3351E",
+      "alert_severity": "S3",
+      "alert_text": "Unexpected exception was caught during the undo",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3369E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to properly shutdown device <device name>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3390E",
+      "alert_severity": "S3",
+      "alert_text": "Proposed configuration failed to roll-back correctly",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3403E",
+      "alert_severity": "S2",
+      "alert_text": "Unable to determine status of BTI driver",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3450E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid statistic data while writing tape statistics",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3451E",
+      "alert_severity": "S3",
+      "alert_text": "Internal error while writing tape statistics: <error details>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3452E",
+      "alert_severity": "S3",
+      "alert_text": "Internal error while writing file system capacity: <error details>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3453E",
+      "alert_severity": "S3",
+      "alert_text": "Internal error while writing Virtuent throughput: <error details>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3454E",
+      "alert_severity": "S3",
+      "alert_text": "Internal error while sending snmp trap from libview: <error details>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3467E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to undo {Add | Remove } S3 client creds action",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3727E",
+      "alert_severity": "S2",
+      "alert_text": "An internal error related to .lk file locking has occurred.",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLm3731E",
+      "alert_severity": "S3",
+      "alert_text": "File descriptor (<fd>) for file <file> is stale: <details>",
+      "pdf_page": 460
+    },
+    {
+      "code": "DLmT0312E",
+      "alert_severity": "S3",
+      "alert_text": "SSH Keys Check Failed: Failed to ping UTY server.",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT0306E",
+      "alert_severity": "S2",
+      "alert_text": "SSH keys not distributed to VNX/VG8 system",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT5601E",
+      "alert_severity": "S3",
+      "alert_text": "Unity Connection Check Failed: Failed to get IP address",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT5602E",
+      "alert_severity": "S3",
+      "alert_text": "Unity Connection Check Failed: Ping failed",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT5603E",
+      "alert_severity": "S3",
+      "alert_text": "Unity Connection Check Failed: Uemcli access failed",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT5610E",
+      "alert_severity": "S3",
+      "alert_text": "Unity Status Check Failed: Cannot get SP status",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT5611E",
+      "alert_severity": "S3",
+      "alert_text": "Unity Status Check Failed: SP status check failed",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT5620E",
+      "alert_severity": "S3",
+      "alert_text": "Unity Status Check Failed: Cannot get Datamover status",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT5621E",
+      "alert_severity": "S3",
+      "alert_text": "Unity Status Check Failed: Datamover health error",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT5622E",
+      "alert_severity": "S3",
+      "alert_text": "Unity Status Check Failed: Datamover NFS disabled",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT5630E",
+      "alert_severity": "S3",
+      "alert_text": "Unity Capacity Check Failed: Cannot get storage pool list",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT5631E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to get UTY Filesystems List",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT1009E",
+      "alert_severity": "S3",
+      "alert_text": "VTE Failed to Respond to System Health Check Request: Failed to read Healthcheck configuration file",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT1010E",
+      "alert_severity": "S3",
+      "alert_text": "VTE Failed to Respond to System Health Check Request: Failed to read Sysconfig",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT1011E",
+      "alert_severity": "S3",
+      "alert_text": "VTE Failed to Respond to System Health Check Request: Cannot create JSON for API call",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT1012E",
+      "alert_severity": "S3",
+      "alert_text": "VTE Failed to Respond to System Health Check Request: API call returned invalid JSON",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT2108E",
+      "alert_severity": "S3",
+      "alert_text": "Management Switch Status Check Failed: Failed to get switch model',",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT2109E",
+      "alert_severity": "S3",
+      "alert_text": "Management Switch Status Check Failed: Incorrect switch model',",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT2110E",
+      "alert_severity": "S3",
+      "alert_text": "Management Switch Status Check Failed: Failed to get switch online status',",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT2111E",
+      "alert_severity": "S3",
+      "alert_text": "Management Switch Status Check Failed: Switch is not online',",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT2112E",
+      "alert_severity": "S3",
+      "alert_text": "Management Switch Status Check Failed: Failed to get switch ports status",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT2113E",
+      "alert_severity": "S3",
+      "alert_text": "Management Switch Status Check Failed: Interconnection port offline',",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT3108E",
+      "alert_severity": "S3",
+      "alert_text": "Data Switch Status Check Failed: Failed to get switch model',",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT3109E",
+      "alert_severity": "S3",
+      "alert_text": "Data Switch Status Check Failed: Incorrect switch model',",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT3110E",
+      "alert_severity": "S3",
+      "alert_text": "Data Switch Status Check Failed: Failed to get switch online status',",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT3111E",
+      "alert_severity": "S3",
+      "alert_text": "Data Switch Status Check Failed: Switch is not online',",
+      "pdf_page": 461
+    },
+    {
+      "code": "DLmT3112E",
+      "alert_severity": "S3",
+      "alert_text": "Data Switch Status Check Failed: Failed to get switch ports status',",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT3113E",
+      "alert_severity": "S3",
+      "alert_text": "Data Switch Status Check Failed: Failed to get redundancy status",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT3114E",
+      "alert_severity": "S3",
+      "alert_text": "Data Switch Status Check Failed: Failed to get redundancy status. Cannot obtain needed values",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT4704E",
+      "alert_severity": "S3",
+      "alert_text": "DD DDRL File System Status Check Failed: DDRL enabled but .DDRL file is not found.",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT1207E",
+      "alert_severity": "S2",
+      "alert_text": "VTE Required Services Status Check Failed: Service rsyslog is not running",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmTeS0001E",
+      "alert_severity": "S3",
+      "alert_text": "Could not send feature usage data through Usage Intelligence.",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT4801E",
+      "alert_severity": "S2",
+      "alert_text": "DD HA Status Check Failed: HA system status is degraded.",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT4802E",
+      "alert_severity": "S2",
+      "alert_text": "DD HA Status Check Failed: Invalid node status",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT4901E",
+      "alert_severity": "S3",
+      "alert_text": "DD OEMID check failed. DLm PSNT in DD OEMID is wrong",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT5701E",
+      "alert_severity": "S3",
+      "alert_text": "ESRS VE server is not reachable",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT5702E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to send Admin Email",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT1605E",
+      "alert_severity": "S2",
+      "alert_text": "Eth4-Eth7 Bonding Check Failed: All of Eth4, Eth5, Eth6 and Eth7 are down.",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT1606E",
+      "alert_severity": "S3",
+      "alert_text": "Eth4-Eth7 Bonding Check Failed: Eth6 is down.",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT1607E",
+      "alert_severity": "S3",
+      "alert_text": "Eth4-Eth7 Bonding Check Failed: Eth7 is down.",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT1608E",
+      "alert_severity": "S3",
+      "alert_text": "Eth4-Eth7 Bonding Check Failed: Bonded interfaces names aren't found. DLmT00E S2 ACP failed to respond to System Health Check Request. DLmT01E S2 No longer in use for DLm Rev. 3.2 and higher",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0201E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid VNX/VG8 Control Station IP address",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0202E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid VNX/VG8 Name",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0203E",
+      "alert_severity": "S3",
+      "alert_text": "Fail to get VNX/VG8 file system information",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0204E",
+      "alert_severity": "S3",
+      "alert_text": "File system is FLR enabled but .FLR file is not found",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0205E",
+      "alert_severity": "S3",
+      "alert_text": "File system is FLR enabled but it is not mounted on data mover",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0206E",
+      "alert_severity": "S3",
+      "alert_text": "File system is FLR enabled but it is in unknown status DLmT02E S3 FLR File System Status Check Failed",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0301E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get Standby VG8 control station 0 IP address",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0302E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to ping VTE server",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0303E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to ping VNX/VG8 server",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0304E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to ping DD server",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0305E",
+      "alert_severity": "S2",
+      "alert_text": "SSH keys not distributed to VTE system",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0307E",
+      "alert_severity": "S2",
+      "alert_text": "SSH keys not distributed to DD system DLmT03E S2 SSH Keys Check Failed",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0401E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping NFS Server",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0402E",
+      "alert_severity": "S3",
+      "alert_text": "Failed Fork System Call",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0403E",
+      "alert_severity": "S2",
+      "alert_text": "NFS Server No Response",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0404E",
+      "alert_severity": "S2",
+      "alert_text": "NFS Server Error",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0405E",
+      "alert_severity": "S2",
+      "alert_text": "Stale NFS Mount",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0406E",
+      "alert_severity": "S2",
+      "alert_text": "File System Not Exist",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0407E",
+      "alert_severity": "S2",
+      "alert_text": "File System Not Mounted",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0408E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to open file /etc./fstab for read DLmT04E S2 NFS Mounts Status Check Failed DLmT05E S2 DLm ACP Required Services Status Check Failed",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0601E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to ping VNX/VG8 control station",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0602E",
+      "alert_severity": "S2",
+      "alert_text": "SSH keys not distributed",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0603E",
+      "alert_severity": "S2",
+      "alert_text": "One or more following directories do not exist on VNX/VG8 control station",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0604E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid VNX/VG8 control station IP address DLmT06E S2 GR Status Check on VNX Failed",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0701E",
+      "alert_severity": "S3",
+      "alert_text": "Variable cel ip is not defined",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0702E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid VNX/VG8 IP address",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0703E",
+      "alert_severity": "S3",
+      "alert_text": "SSH Keys not distributed",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0704E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to Ping VNX/VG8",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0705E",
+      "alert_severity": "S3",
+      "alert_text": "Unknown Error",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0706E",
+      "alert_severity": "S3",
+      "alert_text": "Fail to get the DLm DR status",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0707E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to run command nas_pool",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0708E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to run command nas_fs DLmT07E S2 VNX Capacity Check Failed",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0800E",
+      "alert_severity": "S2",
+      "alert_text": "Management VTE HA Role Check Failed",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0813E",
+      "alert_severity": "S3",
+      "alert_text": "VTE dlmconfig FS usage check failed: Usage threshold exceeded",
+      "pdf_page": 462
+    },
+    {
+      "code": "DLmT0814E",
+      "alert_severity": "S3",
+      "alert_text": "VTE dlmconfig FS usage check failed: dlmconfig FS not mounted",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT0820E",
+      "alert_severity": "S2",
+      "alert_text": "VTE process status check failed: Exceeded the maximum number of processes in D state",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT0830E",
+      "alert_severity": "S3",
+      "alert_text": "VTE database connection check failed: Some problems with TAPEDB database DLmT08E S2 Management VTE HA Role Check Failed.",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT0863E",
+      "alert_severity": "S3",
+      "alert_text": "Minimum avalable scratch tapes check failed: exceeded the threshold",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT0880E",
+      "alert_severity": "S3",
+      "alert_text": "VTE sensors check failed: Failed sensor detected",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT0901E",
+      "alert_severity": "S2",
+      "alert_text": "VNX/VG8 dlmconfig File System Usage Check Failed: Invalid VNX/VG8 Control Station IP address.",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT0902E",
+      "alert_severity": "S2",
+      "alert_text": "VNX/VG8 dlmconfig File System Usage Check Failed: Invalid VNX/VG8 Name",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT0903E",
+      "alert_severity": "S2",
+      "alert_text": "VNX/VG8 dlmconfig File System Usage Check Failed: dlmconfig File System reached 90% HWM.",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT0904E",
+      "alert_severity": "S2",
+      "alert_text": "VNX/VG8 dlmconfig File System Usage Check Failed: Failed to get dlmconfig File System Information DLmT09E S2 VNX/VG8 dlmconfig File System Usage over 90% Check Failed",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1001E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to fork a process",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1002E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to create a socket",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1003E",
+      "alert_severity": "S3",
+      "alert_text": "Received improper startup message",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1004E",
+      "alert_severity": "S3",
+      "alert_text": "Health Check timeout (this will replace DLmT97E)",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1005E",
+      "alert_severity": "S3",
+      "alert_text": "Error returned from remote system",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1006E",
+      "alert_severity": "S2",
+      "alert_text": "Nothing returned from remote system",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1007E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to open temporary health check report",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1008E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to read DLm property file DLmT10E S2 VTE failed to respond to System Health Check Request. DLmT11E S2 No longer in use for DLm Rev. 3.2 and higher",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1201E",
+      "alert_severity": "S2",
+      "alert_text": "Service dlm_services_monitor is not running",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1202E",
+      "alert_severity": "S2",
+      "alert_text": "Service vt is not running",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1203E",
+      "alert_severity": "S2",
+      "alert_text": "Service snmptrapd is not running (only on management VTE node)",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1204E",
+      "alert_severity": "S2",
+      "alert_text": "Service ConnectEMC is not running (only on management VTE node)",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1205E",
+      "alert_severity": "S2",
+      "alert_text": "Service vsftpd is not running (only on management VTE node)",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1206E",
+      "alert_severity": "S2",
+      "alert_text": "Service celerra_alert_monitor is not running (only on management VTE node) DLmT12E S2 DLm VTE Required Services Status Check Failed",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1301E",
+      "alert_severity": "S2",
+      "alert_text": "VTE Required Drivers Status Check Failed: Driver aha3xx not loaded.",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1302E",
+      "alert_severity": "S3",
+      "alert_text": "Drive btifc not loaded",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1303E",
+      "alert_severity": "S3",
+      "alert_text": "Drive ipmi_devintf not loaded",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1304E",
+      "alert_severity": "S3",
+      "alert_text": "Drive ipmi_msghandler not loaded",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1305E",
+      "alert_severity": "S3",
+      "alert_text": "Drive ipmi_si not loaded DLmT13E S3 DLm VTE Required Drives Status Check Failed",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1401E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping NFS Server",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1402E",
+      "alert_severity": "S3",
+      "alert_text": "Failed Fork System Call",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1403E",
+      "alert_severity": "S2",
+      "alert_text": "NFS Server No Response",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1404E",
+      "alert_severity": "S2",
+      "alert_text": "NFS Server Error",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1405E",
+      "alert_severity": "S2",
+      "alert_text": "Stale NFS Mount",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1406E",
+      "alert_severity": "S2",
+      "alert_text": "File System Not Exist",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1407E",
+      "alert_severity": "S2",
+      "alert_text": "File System Not Mounted",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1408E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to open file /etc./fstab for read",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1409E",
+      "alert_severity": "S2",
+      "alert_text": "Path /dlmconfig Not defined in /etc./fstab",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1410E",
+      "alert_severity": "S2",
+      "alert_text": "Incorrect /etc./fstab format (cannot find $host) DLmT14E S2 GR Status Check on VTE Failed",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1501E",
+      "alert_severity": "S2",
+      "alert_text": "Unexpected system type",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1502E",
+      "alert_severity": "S2",
+      "alert_text": "Network Offline DLmT15E S2 Data Mover Connection Check Failed",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1601E",
+      "alert_severity": "S3",
+      "alert_text": "Eth4 is down",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1602E",
+      "alert_severity": "S3",
+      "alert_text": "Eth5 is down",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1603E",
+      "alert_severity": "S2",
+      "alert_text": "Both Eth4 and Eth5 are down",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1604E",
+      "alert_severity": "S3",
+      "alert_text": "Unknown error DLmT16E S2 Eth4/Eth5 Bonding Check Failed\",",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1801E",
+      "alert_severity": "S2",
+      "alert_text": "System drives status check failed: Failed to get drive status.",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1802E",
+      "alert_severity": "S2",
+      "alert_text": "System drives status check failed: Drive SMART status is not OK.",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT1804E",
+      "alert_severity": "S2",
+      "alert_text": "System drives status check failed: Drive SMART status is DISK FAILING.",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT2001E",
+      "alert_severity": "S3",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT2002E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid switch IP address",
+      "pdf_page": 463
+    },
+    {
+      "code": "DLmT2003E",
+      "alert_severity": "S3",
+      "alert_text": "Unable to determine Hardware Mac Address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2004E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to Ping Switch",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2005E",
+      "alert_severity": "S3",
+      "alert_text": "Error when start SNMP session",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2006E",
+      "alert_severity": "S3",
+      "alert_text": "Switch Offline: Empty SNMP session returned DLmT20E S3 Management Switch is not responsive.",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2101E",
+      "alert_severity": "S3",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2102E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid switch IP address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2103E",
+      "alert_severity": "S3",
+      "alert_text": "Unable to determine Hardware Mac Address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2104E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Switch",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2105E",
+      "alert_severity": "S3",
+      "alert_text": "Error when start SNMP session",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2106E",
+      "alert_severity": "S3",
+      "alert_text": "Switch Offline: Empty SNMP session handler",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2107E",
+      "alert_severity": "S3",
+      "alert_text": "Switch Offline: Empty response returned from SNMP session DLmT21E S3 Management Switch Status Check Failed",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2114E",
+      "alert_severity": "S3",
+      "alert_text": "Management Switch Status Check Failed: Ports Link-down",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2201E",
+      "alert_severity": "S2",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2202E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid switch IP address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2203E",
+      "alert_severity": "S2",
+      "alert_text": "Unable to determine Hardware Mac Address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2204E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Switch",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2205E",
+      "alert_severity": "S2",
+      "alert_text": "Error when start SNMP session",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2206E",
+      "alert_severity": "S2",
+      "alert_text": "Switch Offline: Empty SNMP session returned DLmT22E S2 All Management Switches are not Reponsive",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2301E",
+      "alert_severity": "S2",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2302E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid switch IP address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2303E",
+      "alert_severity": "S2",
+      "alert_text": "Unable to determine Hardware Mac Add",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2304E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Switch",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2305E",
+      "alert_severity": "S2",
+      "alert_text": "Error when start SNMP session",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT2306E",
+      "alert_severity": "S2",
+      "alert_text": "Switch Offline: Empty SNMP session returned DLmT23E S2 Management Switch Connection Check Failed",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3001E",
+      "alert_severity": "S3",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3002E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid switch IP address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3003E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Switch",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3004E",
+      "alert_severity": "S3",
+      "alert_text": "Failed SSH Connection to Switch DLmT30E S2 Data Switch is not responsive.",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3101E",
+      "alert_severity": "S3",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3102E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid switch IP address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3103E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Switch",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3104E",
+      "alert_severity": "S3",
+      "alert_text": "Failed SSH Connection to Switch",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3105E",
+      "alert_severity": "S3",
+      "alert_text": "Some Ports Link-down",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3106E",
+      "alert_severity": "S3",
+      "alert_text": "Switch Status Error DLmT31E S2 Data Switch Status Check Failed",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3201E",
+      "alert_severity": "S2",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3202E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid switch IP address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3203E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Switch",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3204E",
+      "alert_severity": "S2",
+      "alert_text": "Failed SSH Connection to Switch DLmT32E S2 All Data Switches are not Responsive",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3301E",
+      "alert_severity": "S2",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3302E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid switch IP address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3303E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Switch",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3304E",
+      "alert_severity": "S2",
+      "alert_text": "Failed SSH Connection to Switch DLmT33E S2 Data Switch Connection Check Failed",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3405E",
+      "alert_severity": "S3",
+      "alert_text": "onefs# node# Exceeded 5% packet loss in the last hour",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3626E",
+      "alert_severity": "S2",
+      "alert_text": "Fibre Switch Sensors Check Failed: Cannot obtain sensors info",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3627E",
+      "alert_severity": "S3",
+      "alert_text": "Fibre Switch Sensors Check Failed: Power supply error",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3628E",
+      "alert_severity": "S3",
+      "alert_text": "Fibre Switch Sensors Check Failed: Fan error",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT3629E",
+      "alert_severity": "S2",
+      "alert_text": "Fibre Switch Sensors Check Failed: Overheat",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT4001E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to get DD IP Addresses",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT4002E",
+      "alert_severity": "S3",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT4003E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid IP Address",
+      "pdf_page": 464
+    },
+    {
+      "code": "DLmT4004E",
+      "alert_severity": "S2",
+      "alert_text": "Timeout",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4005E",
+      "alert_severity": "S3",
+      "alert_text": "Error when run Path Connection Check",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4006E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping DD Port",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4007E",
+      "alert_severity": "S3",
+      "alert_text": "SSH keys not distributed to DD Port DLmT40E S2 Data Domain System is not responsive.",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4101E",
+      "alert_severity": "S3",
+      "alert_text": "Unexpected Command Output",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4102E",
+      "alert_severity": "S3",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4103E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid IP Address",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4104E",
+      "alert_severity": "S2",
+      "alert_text": "Timeout",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4105E",
+      "alert_severity": "S2",
+      "alert_text": "Error when run Status Check",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4106E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to run command “filesys status”",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4107E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to run command “nfs status”",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4108E",
+      "alert_severity": "S2",
+      "alert_text": "File system down",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4109E",
+      "alert_severity": "S2",
+      "alert_text": "NFS System down DLmT41E S2 Data Domain System Status Check Failed",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4201E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get DD IP Addresses",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4202E",
+      "alert_severity": "S2",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4203E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid IP Address",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4204E",
+      "alert_severity": "S2",
+      "alert_text": "Timeout",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4205E",
+      "alert_severity": "S2",
+      "alert_text": "Error when run Path Connection Check",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4206E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping DD Port",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4207E",
+      "alert_severity": "S2",
+      "alert_text": "SSH keys not distributed to DD Port DLmT42E S2 All Data Domain System(s) are not Responsive",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4301E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get DD IP Addresses",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4302E",
+      "alert_severity": "S2",
+      "alert_text": "Variables are not defined",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4303E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid IP Address",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4304E",
+      "alert_severity": "S2",
+      "alert_text": "Timeout",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4305E",
+      "alert_severity": "S2",
+      "alert_text": "Error when run Path Connection Check",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4306E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping DD Port",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4307E",
+      "alert_severity": "S2",
+      "alert_text": "SSH keys not distributed to DD Port DLmT43E S2 DD Management Path Connection Check Failed",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4401E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping DD Data Port Path-1 DLmT44E S2 DD Data Path Connection Check Failed DLmT45E S2 DD capacity Check Failed",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT4601E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping DD Data Port Path-2 DLmT46E S2 DD Data Path-2 Connection Check Failed",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5001E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get VNX/VG8 IP address (from ENV file)",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5002E",
+      "alert_severity": "S2",
+      "alert_text": "Variable is not defined",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5003E",
+      "alert_severity": "S2",
+      "alert_text": "Invalid IP address",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5004E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get DLm DR VG8 CS0 IP address for SSS standby DLm",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5005E",
+      "alert_severity": "S2",
+      "alert_text": "Timeout",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5006E",
+      "alert_severity": "S2",
+      "alert_text": "Error when run VNX/VG8 Connection Check",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5007E",
+      "alert_severity": "S2",
+      "alert_text": "SSH keys not distributed",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5008E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Control Station DLmT50E S2 Celerra System is not responsive.",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5101E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get VNX/VG8 IP address (from ENV file",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5102E",
+      "alert_severity": "S3",
+      "alert_text": "Variable is not defined",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5103E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid IP address",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5104E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get DLm DR VG8 CS0 IP address for SSS standby DLm",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5105E",
+      "alert_severity": "S2",
+      "alert_text": "Timeout",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5106E",
+      "alert_severity": "S2",
+      "alert_text": "Error when run VNX/VG8 Status Check",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5107E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get DLm DR status",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5108E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to run cmd to setup env: export",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5109E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to run cmd to check Navi Services: ps  ef",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5110E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Navi Services Check",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5111E",
+      "alert_severity": "S2",
+      "alert_text": "Unknown command output: getreason",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5112E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Control Stations Status Check: Control Stations are in Failed Over Mode",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5113E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Control Stations Status Check: Control Stations are in Degraded Mode",
+      "pdf_page": 465
+    },
+    {
+      "code": "DLmT5114E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Control Stations Status Check: Control Stations is Powered Off",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5115E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to run cmd to check Standby Datamover Status: nas_server",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5116E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Standby Datamover Check: There is NO standby DM configured",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5117E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Standby Datamover Check: standby DLm DR, not all Data movers are in standby mode",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5118E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Standby Datamover Check: more than two data movers are in standby mode",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5119E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Standby Datamover Check: more than one data movers are in standby mode",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5120E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to run cmd to check the Communication to Standby Control Station: ssh",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5121E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Configured DataMovers Status Check: not all data movers owned by RDFADMIN",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5122E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Configured DataMovers Status Check: There is No Data Mover Configured",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5123E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Configured DataMovers Status Check: Configured DataMovers in Failed Over Mode",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5124E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Configured DataMovers Status Check: variables not defined",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5125E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Configured DataMovers Status Check: failed to run command nas_server",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5126E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Configured DataMovers Status Check: Slot Powered Off",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5127E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Configured DataMovers Status Check: Slot getreason did not return status 5",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5128E",
+      "alert_severity": "S2",
+      "alert_text": "Failed Configured DataMovers Status Check: number of DM slot does not match DLmT51E S2 VNX System Status Check Failed",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5201E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to get VNX/VG8 IP address (from ENV file",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5202E",
+      "alert_severity": "S3",
+      "alert_text": "Variable is not defined",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5203E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid IP address",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5204E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get DLm DR VG8 CS0 IP address for SSS standby DLm",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5205E",
+      "alert_severity": "S2",
+      "alert_text": "Timeout",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5206E",
+      "alert_severity": "S2",
+      "alert_text": "Error when run VNX/VG8 Connection Check",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5207E",
+      "alert_severity": "S2",
+      "alert_text": "SSH keys not distributed",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5208E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Control Station DLmT52E S2 All VNX systems are not Responsive",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5301E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to get VNX/VG8 IP address (from ENV file)",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5302E",
+      "alert_severity": "S3",
+      "alert_text": "Variable is not defined",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5303E",
+      "alert_severity": "S3",
+      "alert_text": "Invalid IP address",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5304E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to get DLm DR VG8 CS0 IP address for SSS standby DLm",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5305E",
+      "alert_severity": "S2",
+      "alert_text": "Timeout",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5306E",
+      "alert_severity": "S2",
+      "alert_text": "Error when run VNX/VG8 Connection Check",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5307E",
+      "alert_severity": "S2",
+      "alert_text": "SSH keys not distributed",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5308E",
+      "alert_severity": "S2",
+      "alert_text": "Failed to Ping Control Station DLmT53E S2 VNX System Connection Check Failed",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5401E",
+      "alert_severity": "S3",
+      "alert_text": "VNX/VG8 alert file encrypted with \" channel_encryption\"",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5402E",
+      "alert_severity": "S3",
+      "alert_text": "Unable to determine IP Address to contact VNX for alert file encrypted with “service_encryption”",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5403E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to run “nas_connecthome -info” command for alert file encrypted with “service_encryption",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT5404E",
+      "alert_severity": "S3",
+      "alert_text": "Failed to run “nas_connecthome -modify -encryption_enabled no” command for alert file encrypted with “service_encryption” DLmT54E S2 VNX/VG8 System Alert Encryption Failed to Turn Off\", DLmT60E S2 snmpd stopped and failed to get virtuent file descriptor number\", DLmT61E S2 snmpd stopped and virtuent file descriptor number in use is over 1000\", DLmT62E S2 snmpd stopped and snmpd.conf does not exist\", DLmT63E S2 snmpd stopped and snmpd.conf failed to open for read\", DLmT64E S2 snmpd stopped and snmpd.conf not configured to send alerts to acp\",",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT6502E",
+      "alert_severity": "S3",
+      "alert_text": "OneFS time sync check failed: OneFS time is different than primary VTE time",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT6503E",
+      "alert_severity": "S3",
+      "alert_text": "OneFS time sync check failed: OneFS timezone differs from primary VTE timezone",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT6510E",
+      "alert_severity": "S3",
+      "alert_text": "OneFS API connection check failed: OneFS storage is not accessible by API",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT6521E",
+      "alert_severity": "S3",
+      "alert_text": "OneFS nfs status check failed: NFS service is disabled",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT6540E",
+      "alert_severity": "S3",
+      "alert_text": "OneFS data connection check failed: onefs#s hostname is not accessible via NFSv3 DLmT97E S2 Health Check Timeout\",",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT9800E",
+      "alert_severity": "S3",
+      "alert_text": "Unexpected Error : unknown Check type",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT9801E",
+      "alert_severity": "S3",
+      "alert_text": "Undefined IP or Type for health check for system-wide components",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT9802E",
+      "alert_severity": "S3",
+      "alert_text": "Unknown System Checking Type for health check for system- wide components DLmT98E S3 Unexpected Error",
+      "pdf_page": 466
+    },
+    {
+      "code": "DLmT9900E",
+      "alert_severity": "S3",
+      "alert_text": "Manual Connect Home Test DLmT99E S3 Manual Connect Home Test DLmXXXE S3 Conenct home text Added by Rick Bowman FW1426 S3 Switch status change contributing factor Power supply: Bad FW1427 S3 Switch status change contributing factor Power supply: bad.d FW1428 S3 Switch status change contributing factor Power supply: absent. FW1430 S3 Switch status change contributing factor FW1431 S3 Switch status change contributing factor Fan: bad. FW1435 S3 Switch status change contributing factor Flash: usage out of range. Review the message text and correct the indicated errors. Contact Dell Customer Support if further assistance is required.",
+      "pdf_page": 466
+    }
+  ]
+}

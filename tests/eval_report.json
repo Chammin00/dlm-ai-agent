@@ -1,0 +1,282 @@
+{
+  "mode": "offline",
+  "model": "deterministic-hybrid-rrf",
+  "total_cases": 25,
+  "passed": 25,
+  "pass_rate_pct": 100.0,
+  "avg_latency_ms": 7.5,
+  "by_category": {
+    "exact_lookup": {
+      "passed": 6,
+      "total": 6
+    },
+    "hybrid_search": {
+      "passed": 6,
+      "total": 6
+    },
+    "certificates": {
+      "passed": 6,
+      "total": 6
+    },
+    "triage": {
+      "passed": 4,
+      "total": 4
+    },
+    "anti_hallucination": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "results": [
+    {
+      "id": "EXACT-01",
+      "category": "exact_lookup",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 170.2,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "EXACT-02",
+      "category": "exact_lookup",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.0,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "EXACT-03",
+      "category": "exact_lookup",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.0,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "EXACT-04",
+      "category": "exact_lookup",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.0,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "EXACT-05",
+      "category": "exact_lookup",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.0,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "EXACT-06",
+      "category": "exact_lookup",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.0,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "HYBRID-01",
+      "category": "hybrid_search",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 1.6,
+      "tools_used": [
+        "search_dlm_messages"
+      ]
+    },
+    {
+      "id": "HYBRID-02",
+      "category": "hybrid_search",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 3.1,
+      "tools_used": [
+        "search_dlm_messages"
+      ]
+    },
+    {
+      "id": "HYBRID-03",
+      "category": "hybrid_search",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 4.0,
+      "tools_used": [
+        "search_dlm_messages"
+      ]
+    },
+    {
+      "id": "HYBRID-04",
+      "category": "hybrid_search",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 2.4,
+      "tools_used": [
+        "search_dlm_messages"
+      ]
+    },
+    {
+      "id": "HYBRID-05",
+      "category": "hybrid_search",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 1.5,
+      "tools_used": [
+        "search_dlm_messages"
+      ]
+    },
+    {
+      "id": "HYBRID-06",
+      "category": "hybrid_search",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 1.3,
+      "tools_used": [
+        "search_dlm_messages"
+      ]
+    },
+    {
+      "id": "CERT-01",
+      "category": "certificates",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.5,
+      "tools_used": [
+        "search_certificate_guidance"
+      ]
+    },
+    {
+      "id": "CERT-02",
+      "category": "certificates",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.3,
+      "tools_used": [
+        "search_certificate_guidance"
+      ]
+    },
+    {
+      "id": "CERT-03",
+      "category": "certificates",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.3,
+      "tools_used": [
+        "search_certificate_guidance"
+      ]
+    },
+    {
+      "id": "CERT-04",
+      "category": "certificates",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.3,
+      "tools_used": [
+        "search_certificate_guidance"
+      ]
+    },
+    {
+      "id": "CERT-05",
+      "category": "certificates",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.4,
+      "tools_used": [
+        "search_certificate_guidance"
+      ]
+    },
+    {
+      "id": "CERT-06",
+      "category": "certificates",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.3,
+      "tools_used": [
+        "search_certificate_guidance"
+      ]
+    },
+    {
+      "id": "TRIAGE-01",
+      "category": "triage",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.0,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "TRIAGE-02",
+      "category": "triage",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.0,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "TRIAGE-03",
+      "category": "triage",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.0,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "TRIAGE-04",
+      "category": "triage",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.0,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "NEG-01",
+      "category": "anti_hallucination",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.2,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "NEG-02",
+      "category": "anti_hallucination",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.2,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    },
+    {
+      "id": "NEG-03",
+      "category": "anti_hallucination",
+      "passed": true,
+      "failures": [],
+      "latency_ms": 0.2,
+      "tools_used": [
+        "lookup_dlm_code"
+      ]
+    }
+  ]
+}

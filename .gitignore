@@ -4,20 +4,18 @@ __pycache__/
 *$py.class
 .venv/
 venv/
-env/
 .pytest_cache/
 
-# Secrets & Environment
+# Environment & secrets (never commit API keys or internal credentials)
 .env
-.env.*
+.env.local
 
-# Logs & Temporary
-*.log
-*.tmp
-
-# System & Editor
+# OS / Editor
 .DS_Store
 Thumbs.db
-Desktop.ini
 .vscode/
 .idea/
+
+# Private/internal company runbooks dropped in on work laptop
+docs/custom/
+knowledge_base/custom_runbooks.json

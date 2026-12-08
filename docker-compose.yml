@@ -1,0 +1,15 @@
+services:
+  dlm-ai-agent:
+    build: .
+    container_name: dlm-ai-agent
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./knowledge_base:/app/knowledge_base
+      - ./docs/custom:/app/docs/custom:ro
+    restart: unless-stopped

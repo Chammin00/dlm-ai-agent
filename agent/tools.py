@@ -20,16 +20,19 @@ import re
 from pathlib import Path
 from typing import Any
 
+from hybrid_search import HybridDLmIndex
+
 KB_DIR = Path(__file__).resolve().parent.parent / "knowledge_base"
 
 
 class DLmKnowledgeBase:
-    """Loads DLm 5.5 (8500/2500), DLm 7.0 (8700/2700), and Certificate KBs into memory."""
+    """Loads DLm 5.5 (8500/2500), DLm 7.0 (8700/2700), Hybrid FTS5+RRF indexes, and Certificate KBs."""
 
     def __init__(self, kb_dir: Path = KB_DIR) -> None:
         self.kb_dir = kb_dir
         self.messages_by_version: dict[str, list[dict[str, Any]]] = {}
         self.index_by_version: dict[str, dict[str, dict[str, Any]]] = {}
+        self.hybrid_by_version: dict[str, HybridDLmIndex] = {}
 
         for ver, filename in [("5.5", "dlm_5_5_messages.json"), ("7.0", "dlm_messages.json")]:
             path = kb_dir / filename
@@ -42,10 +45,18 @@ class DLmKnowledgeBase:
                     idx[self._norm_code(m["code"])] = m
                     idx[self._norm_code(m.get("raw_code", ""))] = m
                 self.index_by_version[ver] = idx
+                self.hybrid_by_version[ver] = HybridDLmIndex(msgs, version=ver)
 
         cert_path = kb_dir / "dlm_certificate_kbs.json"
         self.cert_data: dict[str, Any] = (
             json.loads(cert_path.read_text(encoding="utf-8")) if cert_path.exists() else {}
+        )
+
+        custom_path = kb_dir / "custom_runbooks.json"
+        self.custom_chunks: list[dict[str, Any]] = (
+            json.loads(custom_path.read_text(encoding="utf-8")).get("chunks", [])
+            if custom_path.exists()
+            else []
         )
 
     @staticmethod
@@ -158,7 +169,8 @@ def search_dlm_messages(
     limit: int = 5,
 ) -> dict[str, Any]:
     """
-    Search DLm system messages by symptom, error phrase, component, or severity.
+    Hybrid Search (SQLite FTS5 BM25 + Vector Cosine + Reciprocal Rank Fusion)
+    across DLm system messages by symptom, error phrase, component, or severity.
 
     Args:
         query: Plain-English symptom or log snippet (e.g., 'VOL1 label', 'KMIP certificate', 'broken pipe').
@@ -169,54 +181,25 @@ def search_dlm_messages(
     """
     kb = get_kb()
     limit = max(1, min(int(limit), 10))
-    versions = ["5.5", "7.0"] if version == "all" else [version if version in kb.messages_by_version else "5.5"]
+    versions = (
+        ["5.5", "7.0"]
+        if version == "all"
+        else [version if version in kb.hybrid_by_version else "5.5"]
+    )
 
-    tokens = [t.lower() for t in re.findall(r"[a-zA-Z0-9_=-]{2,}", query)]
-    if not tokens:
-        return {"query": query, "results": [], "note": "Provide at least one search keyword."}
-
-    scored: list[tuple[float, str, dict[str, Any]]] = []
+    combined: list[tuple[float, str, dict[str, Any]]] = []
     for ver in versions:
-        for m in kb.messages_by_version.get(ver, []):
-            if component and m.get("component", "").upper() != component.upper():
-                continue
-            if severity:
-                sev_u = severity.upper()
-                if sev_u in {"S1", "S2", "S3"}:
-                    if m.get("alert_severity", "").upper() != sev_u:
-                        continue
-                elif sev_u not in m.get("severity", "").upper() and sev_u != m.get("severity_code", "").upper():
-                    continue
+        idx = kb.hybrid_by_version.get(ver)
+        if idx is None:
+            continue
+        hits = idx.search(query=query, component=component, severity=severity, limit=limit)
+        for rrf_score, rec in hits:
+            combined.append((rrf_score, ver, rec))
 
-            hay_code = m.get("code", "").lower()
-            hay_text = m.get("message_text", "").lower()
-            hay_cause = m.get("cause", "").lower()
-            hay_action = m.get("action", "").lower()
-
-            score = 0.0
-            q_lower = query.lower()
-            if q_lower in hay_text:
-                score += 10.0
-            if q_lower in hay_cause:
-                score += 6.0
-
-            for tok in tokens:
-                if tok in hay_code:
-                    score += 5.0
-                if tok in hay_text:
-                    score += 3.0
-                if tok in hay_cause:
-                    score += 2.0
-                if tok in hay_action:
-                    score += 1.0
-
-            if score > 0:
-                scored.append((score, ver, m))
-
-    scored.sort(key=lambda x: x[0], reverse=True)
+    combined.sort(key=lambda x: x[0], reverse=True)
     results = []
     seen_codes = set()
-    for score, ver, m in scored:
+    for rrf_score, ver, m in combined:
         key = (ver, m["code"])
         if key in seen_codes:
             continue
@@ -233,7 +216,7 @@ def search_dlm_messages(
                 "cause": m.get("cause", "")[:400],
                 "action": m.get("action", "")[:400],
                 "pdf_page": m.get("pdf_page"),
-                "match_score": score,
+                "rrf_score": rrf_score,
             }
         )
         if len(results) >= limit:
@@ -241,6 +224,7 @@ def search_dlm_messages(
 
     return {
         "query": query,
+        "search_engine": "hybrid_fts5_bm25_vector_rrf",
         "version_searched": version,
         "result_count": len(results),
         "results": results,
@@ -331,12 +315,55 @@ def check_connectemc_and_alerts(code: str, version: str = "5.5") -> dict[str, An
     }
 
 
+# ---------------------------------------------------------------------------
+# Tool 5: Custom / Internal Runbooks & Private Dell Guides Search
+# ---------------------------------------------------------------------------
+def search_custom_runbooks(query: str, limit: int = 4) -> dict[str, Any]:
+    """
+    Search private/internal team runbooks and corporate Dell Service/Install/Security
+    guides ingested via `python scripts/ingest_custom_docs.py` from `docs/custom/`.
+    """
+    kb = get_kb()
+    if not kb.custom_chunks:
+        return {
+            "query": query,
+            "result_count": 0,
+            "results": [],
+            "note": (
+                "No custom runbooks ingested yet. Drop PDF/MD/TXT files into `docs/custom/` "
+                "and run `python scripts/ingest_custom_docs.py`."
+            ),
+        }
+
+    tokens = [t.lower() for t in re.findall(r"[a-zA-Z0-9_=-]{2,}", query)]
+    q_lower = query.lower()
+    scored = []
+    for ch in kb.custom_chunks:
+        blob = (ch.get("source", "") + " " + ch.get("content", "")).lower()
+        score = sum(2 for t in tokens if t in blob) + (5 if q_lower in blob else 0)
+        if score > 0:
+            scored.append((score, ch))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    hits = [
+        {
+            "source": ch["source"],
+            "page": ch.get("page"),
+            "chunk_id": ch["chunk_id"],
+            "excerpt": ch["content"][:900],
+            "score": sc,
+        }
+        for sc, ch in scored[: max(1, min(int(limit), 8))]
+    ]
+    return {"query": query, "result_count": len(hits), "results": hits}
+
+
 # Tool registry & JSON schemas (used by BOTH Ollama and Gemini tool calling)
 TOOL_FUNCTIONS = {
     "lookup_dlm_code": lookup_dlm_code,
     "search_dlm_messages": search_dlm_messages,
     "search_certificate_guidance": search_certificate_guidance,
     "check_connectemc_and_alerts": check_connectemc_and_alerts,
+    "search_custom_runbooks": search_custom_runbooks,
 }
 
 OLLAMA_TOOL_SCHEMAS = [
@@ -399,6 +426,21 @@ OLLAMA_TOOL_SCHEMAS = [
                     "version": {"type": "string", "enum": ["5.5", "7.0"]},
                 },
                 "required": ["code"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_custom_runbooks",
+            "description": "Search internal team runbooks or corporate Dell Service/Install/Security guides ingested from docs/custom/.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "Procedure, command, or topic to search in custom runbooks."},
+                    "limit": {"type": "integer", "description": "Max chunks to return (1-8, default 4)."},
+                },
+                "required": ["query"],
             },
         },
     },

@@ -1,0 +1,31 @@
+[
+  {"id": "EXACT-01", "category": "exact_lookup", "version": "5.5", "prompt": "What is DLm0517E on a DLm8500?", "must_contain": ["DLm0517E", "VOL1"], "must_not_contain": []},
+  {"id": "EXACT-02", "category": "exact_lookup", "version": "5.5", "prompt": "Explain DLm517E", "must_contain": ["DLm0517E", "VOL1"], "must_not_contain": []},
+  {"id": "EXACT-03", "category": "exact_lookup", "version": "5.5", "prompt": "Look up DLm0014E", "must_contain": ["DLm0014E", "compression"], "must_not_contain": []},
+  {"id": "EXACT-04", "category": "exact_lookup", "version": "5.5", "prompt": "What does DLmT0201E mean?", "must_contain": ["DLmT0201E", "FLR"], "must_not_contain": []},
+  {"id": "EXACT-05", "category": "exact_lookup", "version": "5.5", "prompt": "Look up DLMAUT0007E", "must_contain": ["DLMAUT0007E", "socket"], "must_not_contain": []},
+  {"id": "EXACT-06", "category": "exact_lookup", "version": "5.5", "prompt": "What is KMIP rc=10?", "must_contain": ["rc=10", "Key Manager"], "must_not_contain": []},
+
+  {"id": "HYBRID-01", "category": "hybrid_search", "version": "5.5", "prompt": "VTE unexpectedly restarted without clean shutdown", "must_contain": ["DLmV0199E"], "must_not_contain": []},
+  {"id": "HYBRID-02", "category": "hybrid_search", "version": "5.5", "prompt": "tape scratch failing because of invalid VOL1 label", "must_contain": ["DLm0517E"], "must_not_contain": []},
+  {"id": "HYBRID-03", "category": "hybrid_search", "version": "5.5", "prompt": "unknown hardware compression adapter card", "must_contain": ["DLm0014E"], "must_not_contain": []},
+  {"id": "HYBRID-04", "category": "hybrid_search", "version": "5.5", "prompt": "error reading TCP/IP socket GDDR session terminated", "must_contain": ["DLMAUT0007E"], "must_not_contain": []},
+  {"id": "HYBRID-05", "category": "hybrid_search", "version": "5.5", "prompt": "debugging mode SET DEBUG=0 performance", "must_contain": ["DLm0000I"], "must_not_contain": []},
+  {"id": "HYBRID-06", "category": "hybrid_search", "version": "5.5", "prompt": "/var filesystem usage warning full", "must_contain": ["DLm0044E"], "must_not_contain": []},
+
+  {"id": "CERT-01", "category": "certificates", "version": "5.5", "prompt": "Customer uploading server certificate PEM in DSM gets Failed to find a key related to the certificate", "must_contain": ["000210189", "dos2unix"], "must_not_contain": []},
+  {"id": "CERT-02", "category": "certificates", "version": "5.5", "prompt": "Unable to start DLm System Manager after upgrading to 5.3.0.x with a signed certificate", "must_contain": ["000186921", "certmanager"], "must_not_contain": []},
+  {"id": "CERT-03", "category": "certificates", "version": "5.5", "prompt": "DLMDR SSL config skipped because encrypted private key file does not exist and NON-SSL Server initialized", "must_contain": ["000081911", "openssl rsa"], "must_not_contain": []},
+  {"id": "CERT-04", "category": "certificates", "version": "5.5", "prompt": "DLm Console certificate install failed on rcapache2 restart with SSL Library Error -8179 DLmServerCert", "must_contain": ["000050140", "OBSOLETE"], "must_not_contain": []},
+  {"id": "CERT-05", "category": "certificates", "version": "5.5", "prompt": "Data Domain Web UI inaccessible due to expired https certificate - will renewing it impact DLm tape mounts?", "must_contain": ["000198864", "WITHOUT interrupting"], "must_not_contain": []},
+  {"id": "CERT-06", "category": "certificates", "version": "5.5", "prompt": "Data Domain external KMIP TLS error code -300 with intermediate CA chain of trust", "must_contain": ["000211676", "chain"], "must_not_contain": []},
+
+  {"id": "TRIAGE-01", "category": "triage", "version": "5.5", "prompt": "Check DLm0014E alert severity and ConnectEMC status", "must_contain": ["S2", "Yes"], "must_not_contain": []},
+  {"id": "TRIAGE-02", "category": "triage", "version": "5.5", "prompt": "Check DLm0044E alert severity", "must_contain": ["S1"], "must_not_contain": []},
+  {"id": "TRIAGE-03", "category": "triage", "version": "5.5", "prompt": "Does DLm0032E generate a ConnectEMC call-home by default?", "must_contain": ["DLm0032E", "No"], "must_not_contain": []},
+  {"id": "TRIAGE-04", "category": "triage", "version": "5.5", "prompt": "Does DLm0000I trigger ConnectEMC?", "must_contain": ["DLm0000I", "No"], "must_not_contain": []},
+
+  {"id": "NEG-01", "category": "anti_hallucination", "version": "5.5", "prompt": "What is DLm9999E?", "must_contain": ["not found"], "must_not_contain": ["Cause:"]},
+  {"id": "NEG-02", "category": "anti_hallucination", "version": "5.5", "prompt": "Explain DLm8888W", "must_contain": ["not found"], "must_not_contain": ["Cause:"]},
+  {"id": "NEG-03", "category": "anti_hallucination", "version": "5.5", "prompt": "Look up DLmT9999E", "must_contain": ["not found"], "must_not_contain": ["Cause:"]}
+]

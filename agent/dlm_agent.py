@@ -1,16 +1,10 @@
 """
-Dell DLm AI Support Agent — Supports BOTH Google Gemini AND Local Ollama.
-
-Zero extra pip installs required (uses standard `requests` library).
-Defaults to DLm 5.5 (DLm8500 / DLm2500) since most field cases are on 8500/2500,
-and seamlessly checks DLm 7.0 (DLm8700 / DLm2700) as well.
+Dell DLm AI Support Agent Engine — Supports Google Gemini (AI Studio & Vertex AI Express),
+Local Ollama, and a shared `ask_agent()` function used by both the CLI and FastAPI Web UI.
 
 Usage examples:
-  # Interactive chat with Gemini (uses your GEMINI_API_KEY env var)
+  # Interactive chat with Gemini (AI Studio `AIza...` or Vertex Express `AQ...`)
   python agent/dlm_agent.py --provider gemini
-
-  # Single question with Gemini
-  python agent/dlm_agent.py --provider gemini --ask "Customer gets Failed to find a key related to the certificate in DSM"
 
   # Interactive chat with local Ollama (100% offline)
   python agent/dlm_agent.py --provider ollama --model llama3.1
@@ -27,7 +21,6 @@ from typing import Any
 
 import requests
 
-# Ensure `agent/` imports work whether run from project root or inside `agent/`
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tools import OLLAMA_TOOL_SCHEMAS, TOOL_FUNCTIONS  # noqa: E402
 
@@ -50,7 +43,7 @@ CRITICAL RULES (Anti-Hallucination & Enterprise Safety):
 
 
 def _gemini_tool_declarations() -> list[dict[str, Any]]:
-    """Convert our shared tool schemas to Gemini REST functionDeclarations format."""
+    """Convert shared tool schemas to Gemini REST functionDeclarations format."""
     decls = []
     for t in OLLAMA_TOOL_SCHEMAS:
         fn = t["function"]
@@ -64,36 +57,53 @@ def _gemini_tool_declarations() -> list[dict[str, Any]]:
     return [{"functionDeclarations": decls}]
 
 
-def _execute_tool(name: str, args: dict[str, Any], verbose: bool = True) -> dict[str, Any]:
+def _execute_tool(
+    name: str,
+    args: dict[str, Any],
+    trace: list[dict[str, Any]],
+    verbose: bool = True,
+) -> dict[str, Any]:
     if verbose:
         print(f"  [TOOL CALL] {name}({json.dumps(args)})")
     fn = TOOL_FUNCTIONS.get(name)
     if fn is None:
-        return {"error": f"Unknown tool: {name}"}
-    try:
-        return fn(**args)
-    except Exception as exc:
-        return {"error": f"Tool execution error: {exc}"}
+        result: dict[str, Any] = {"error": f"Unknown tool: {name}"}
+    else:
+        try:
+            result = fn(**args)
+        except Exception as exc:
+            result = {"error": f"Tool execution error: {exc}"}
+
+    trace.append({"tool": name, "args": args, "result": result})
+    return result
 
 
-# ---------------------------------------------------------------------------
-# Provider 1: Google Gemini REST Agent Loop
-# ---------------------------------------------------------------------------
+def _gemini_endpoint_for_key(api_key: str, model: str) -> str:
+    """Auto-route Vertex AI Express keys (`AQ.`) vs. AI Studio keys (`AIza`)."""
+    if api_key.startswith("AQ."):
+        return f"https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:generateContent"
+    return f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
 def run_gemini_turn(
     history: list[dict[str, Any]],
     user_text: str,
     model: str = "gemini-2.5-flash",
+    api_key: str | None = None,
     verbose: bool = True,
-) -> str:
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY environment variable is not set.")
+) -> tuple[str, list[dict[str, Any]]]:
+    key = (api_key or os.environ.get("GEMINI_API_KEY") or "").strip()
+    if not key:
+        raise RuntimeError(
+            "GEMINI_API_KEY is not set. Set a Google AI Studio key (AIza...) or Vertex AI Express key (AQ...)."
+        )
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
+    url = _gemini_endpoint_for_key(key, model)
+    headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
     history.append({"role": "user", "parts": [{"text": user_text}]})
+    trace: list[dict[str, Any]] = []
 
-    for _step in range(6):  # Max 6 tool-calling rounds per user turn
+    for _step in range(6):
         payload = {
             "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
             "contents": history,
@@ -102,12 +112,12 @@ def run_gemini_turn(
         }
         resp = requests.post(url, headers=headers, json=payload, timeout=60)
         if not resp.ok:
-            raise RuntimeError(f"Gemini API HTTP {resp.status_code}: {resp.text[:300]}")
+            raise RuntimeError(f"Gemini API HTTP {resp.status_code}: {resp.text[:350]}")
         data = resp.json()
 
         candidates = data.get("candidates", [])
         if not candidates:
-            return "No response returned by Gemini."
+            return ("No response returned by Gemini.", trace)
 
         content = candidates[0]["content"]
         parts = content.get("parts", [])
@@ -116,12 +126,11 @@ def run_gemini_turn(
         fn_calls = [p["functionCall"] for p in parts if "functionCall" in p]
         if not fn_calls:
             text_out = "\n".join(p.get("text", "") for p in parts if "text" in p).strip()
-            return text_out
+            return (text_out, trace)
 
-        # Execute each tool call and send results back to Gemini
         response_parts = []
         for fc in fn_calls:
-            result = _execute_tool(fc["name"], fc.get("args", {}), verbose=verbose)
+            result = _execute_tool(fc["name"], fc.get("args", {}), trace=trace, verbose=verbose)
             response_parts.append(
                 {
                     "functionResponse": {
@@ -132,22 +141,21 @@ def run_gemini_turn(
             )
         history.append({"role": "user", "parts": response_parts})
 
-    return "Reached maximum tool-calling steps without a final answer."
+    return ("Reached maximum tool-calling steps without a final answer.", trace)
 
 
-# ---------------------------------------------------------------------------
-# Provider 2: Local Ollama Agent Loop (100% Offline)
-# ---------------------------------------------------------------------------
 def run_ollama_turn(
     history: list[dict[str, Any]],
     user_text: str,
     model: str = "llama3.1",
-    base_url: str = "http://localhost:11434",
+    base_url: str | None = None,
     verbose: bool = True,
-) -> str:
+) -> tuple[str, list[dict[str, Any]]]:
+    base_url = (base_url or os.environ.get("OLLAMA_BASE_URL") or "http://localhost:11434").rstrip("/")
     if not history:
         history.append({"role": "system", "content": SYSTEM_PROMPT})
     history.append({"role": "user", "content": user_text})
+    trace: list[dict[str, Any]] = []
 
     for _step in range(6):
         payload = {
@@ -157,20 +165,28 @@ def run_ollama_turn(
             "stream": False,
             "options": {"temperature": 0.1},
         }
-        resp = requests.post(f"{base_url}/api/chat", json=payload, timeout=120)
-        resp.raise_for_status()
+        try:
+            resp = requests.post(f"{base_url}/api/chat", json=payload, timeout=120)
+        except requests.ConnectionError as exc:
+            raise RuntimeError(
+                f"Could not connect to Ollama at {base_url}. Make sure Ollama is running (`ollama serve`)."
+            ) from exc
+
+        if not resp.ok:
+            raise RuntimeError(f"Ollama HTTP {resp.status_code}: {resp.text[:350]}")
+
         msg = resp.json()["message"]
         history.append(msg)
 
         tool_calls = msg.get("tool_calls") or []
         if not tool_calls:
-            return (msg.get("content") or "").strip()
+            return ((msg.get("content") or "").strip(), trace)
 
         for tc in tool_calls:
             fn_info = tc["function"]
             raw_args = fn_info.get("arguments", {})
             args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
-            result = _execute_tool(fn_info["name"], args, verbose=verbose)
+            result = _execute_tool(fn_info["name"], args, trace=trace, verbose=verbose)
             history.append(
                 {
                     "role": "tool",
@@ -179,7 +195,19 @@ def run_ollama_turn(
                 }
             )
 
-    return "Reached maximum tool-calling steps without a final answer."
+    return ("Reached maximum tool-calling steps without a final answer.", trace)
+
+
+def list_ollama_models(base_url: str | None = None) -> list[str]:
+    """Return locally installed Ollama models if the daemon is running."""
+    base_url = (base_url or os.environ.get("OLLAMA_BASE_URL") or "http://localhost:11434").rstrip("/")
+    try:
+        resp = requests.get(f"{base_url}/api/tags", timeout=2)
+        if resp.ok:
+            return [m["name"] for m in resp.json().get("models", [])]
+    except Exception:
+        pass
+    return []
 
 
 def main() -> None:
@@ -196,8 +224,10 @@ def main() -> None:
 
     def ask_once(q: str) -> str:
         if args.provider == "gemini":
-            return run_gemini_turn(history, q, model=model, verbose=verbose)
-        return run_ollama_turn(history, q, model=model, verbose=verbose)
+            ans, _ = run_gemini_turn(history, q, model=model, verbose=verbose)
+            return ans
+        ans, _ = run_ollama_turn(history, q, model=model, verbose=verbose)
+        return ans
 
     if args.ask:
         print(ask_once(args.ask))
